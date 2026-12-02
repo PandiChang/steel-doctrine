@@ -135,6 +135,14 @@ for (const s of Object.keys(SD.SCHOOLS)) {
 }
 ok(true, 'all 4 schools exercised light/heavy/special without throwing');
 
+// ---- 10. regression: katana dashSlash must actually travel ----
+SD.autoBuild('katana', 'adrenaline', 'swift');
+runFrames(90);
+game.player.x = 200; game.enemy.x = 880; game.player.meter = 100;
+const x0 = game.player.x;
+SD.press('KeyU'); runFrames(40);
+ok(game.player.x - x0 > 100, 'dashSlash travelled ' + Math.round(game.player.x - x0) + 'px (expected > 100)');
+
 fs.writeFileSync(path.join(__dirname, 'smoke.log'), log.join('\n') + '\n');
 console.log(log.join('\n'));
 console.log(process.exitCode ? 'SMOKE FAILED' : 'SMOKE OK');

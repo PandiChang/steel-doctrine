@@ -191,6 +191,7 @@ function gainMeter(f, amt) { f.meter = clamp(f.meter + amt * f.mods.meterMul, 0,
 
 function applyHit(att, def, mv, kind) {
   const now = game.frame;
+  if (def.state === 'ko' || def.hp <= 0) return; // never resurrect a finished fighter
   const blocking = def.state === 'block' || def.state === 'blockstun';
   // Parry: defender raised guard within the parry window right before impact.
   if (blocking && now - def.blockPressedFrame <= 9 && def.state !== 'blockstun') {
@@ -243,6 +244,7 @@ function applyHit(att, def, mv, kind) {
 }
 
 function tryHit(att, def) {
+  if (att.state === 'ko') return;
   const mv = att.move; if (!mv || movePhase(att) !== 'active') return;
   const isFlurry = mv.type === 'flurry';
   if (att.moveHitDone && !isFlurry) return;
@@ -272,7 +274,9 @@ function updateFighter(f, foe) {
   if (f.state === 'hitstun' || f.state === 'blockstun' || f.state === 'ko' ||
       (f.state === 'attack' && f.move && (f.move.type === 'dashSlash' || f.move.type === 'dive'))) {
     f.x += f.vx;
-    f.vx *= f.onGround ? 0.8 : 0.96;
+    // dashSlash keeps its momentum so the iaido cut actually crosses the arena gap
+    const decay = (f.state === 'attack' && f.move && f.move.type === 'dashSlash') ? 0.93 : (f.onGround ? 0.8 : 0.96);
+    f.vx *= decay;
   }
   f.x = clamp(f.x, STAGE_MIN, STAGE_MAX);
   // body push: fighters cannot occupy the same spot while both grounded
