@@ -1,0 +1,19 @@
+PASS boots to title screen
+PASS renders title frames without throwing
+PASS autoBuild starts a fight
+PASS vitality talisman applied (hp 100 -> 125), got 125
+PASS intro phase ends into fight phase, got fight
+PASS player light attack dealt damage within 900 frames (frame 88)
+PASS habit tracking counted light attacks: 5
+PASS block held 30 frames without throwing
+PASS special consumed meter / started
+PASS P pauses the fight
+PASS P resumes the fight
+PASS player clamped at left wall, x=50.3940096
+PASS player clamped at right wall, x=920
+PASS lethal hit triggers end phase
+PASS result overlay shown after KO
+PASS win recorded (wins=1)
+PASS extreme-build fight vs Grandmaster resolved in 949 frames (phase=end, php=110, ehp=0)
+PASS overlay shown after boss fight
+PASS all 4 schools exercised light/heavy/special without throwing
