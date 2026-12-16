@@ -3,8 +3,8 @@ PASS renders title frames without throwing
 PASS autoBuild starts a fight
 PASS vitality talisman applied (hp 100 -> 125), got 125
 PASS intro phase ends into fight phase, got fight
-PASS player light attack dealt damage within 900 frames (frame 105)
-PASS habit tracking counted light attacks: 6
+PASS player light attack dealt damage within 900 frames (frame 145)
+PASS habit tracking counted light attacks: 7
 PASS block held 30 frames without throwing
 PASS special consumed meter / started
 PASS P pauses the fight
@@ -14,7 +14,21 @@ PASS player clamped at right wall, x=920
 PASS lethal hit triggers end phase
 PASS result overlay shown after KO
 PASS win recorded (wins=1)
-PASS extreme-build fight vs Grandmaster resolved in 709 frames (phase=end, php=101, ehp=0)
+PASS extreme-build fight vs Grandmaster resolved in 439 frames (phase=end, php=112, ehp=0)
 PASS overlay shown after boss fight
 PASS all 4 schools exercised light/heavy/special without throwing
 PASS dashSlash travelled 170px (expected > 100)
+PASS timeout: higher HP fraction wins
+PASS timeout: tie ruled challenger loss
+PASS round clock stops at zero, got 0
+PASS facing locked during attack, facing=1
+PASS fresh block press arms parry window
+PASS held block does not re-arm parry (age=62)
+PASS flurry long-range capped, x=280
+PASS dash starts cooldown, cd=24
+PASS second dash blocked by cooldown, state=idle
+PASS AI does not re-roll reflex for same attack, state=hitstun
+PASS timeout loser in ko state, state=ko
+PASS sfx() no-ops safely without AudioContext
+PASS M toggles mute on/off
+PASS holding M (key repeat) does not re-toggle mute

@@ -15,17 +15,17 @@ const SCHOOLS = {
     hp: 100, speed: 3.6, jumpVel: -13.5,
     desc: 'Blinding draw-cuts. A three-hit light chain and a dashing iaido special. Fragile but relentless.',
     light: { startup: 5, active: 4, recover: 9, dmg: 6, range: 74, kb: 2.2, chain: 3, chainWindow: 16 },
-    heavy: { startup: 13, active: 5, recover: 18, dmg: 15, range: 82, kb: 6 },
+    heavy: { startup: 13, active: 5, recover: 20, dmg: 15, range: 82, kb: 6 },
     special: { type: 'dashSlash', dmg: 22, startup: 8, active: 10, recover: 16, range: 86, kb: 7 },
     specialName: 'Iaido: Crossing Moon'
   },
   hammer: {
     name: 'Warhammer', epithet: 'Mountain Breaker', color: '#d8b28a', accent: '#ff9d5c',
-    hp: 128, speed: 2.5, jumpVel: -12,
+    hp: 118, speed: 2.5, jumpVel: -12,
     desc: 'Slow, armored swings that crush guard. Heavy attacks keep their armor frames — trade and win.',
-    light: { startup: 9, active: 4, recover: 13, dmg: 9, range: 70, kb: 3.5, chain: 2, chainWindow: 14 },
-    heavy: { startup: 19, active: 6, recover: 24, dmg: 24, range: 86, kb: 10, armor: true },
-    special: { type: 'slam', dmg: 26, startup: 16, active: 8, recover: 22, range: 120, kb: 11 },
+    light: { startup: 9, active: 4, recover: 14, dmg: 8, range: 70, kb: 3.5, chain: 2, chainWindow: 14 },
+    heavy: { startup: 19, active: 6, recover: 27, dmg: 21, range: 86, kb: 10, armor: true },
+    special: { type: 'slam', dmg: 24, startup: 16, active: 8, recover: 24, range: 120, kb: 11 },
     specialName: 'Mountainfall Slam'
   },
   daggers: {
@@ -33,7 +33,7 @@ const SCHOOLS = {
     hp: 88, speed: 4.3, jumpVel: -14.5, doubleJump: true, critChance: 0.22, critMul: 1.6,
     desc: 'Fastest feet in the arena, double jump, and crits on every third heartbeat. Low health, high chaos.',
     light: { startup: 4, active: 3, recover: 7, dmg: 5, range: 60, kb: 1.6, chain: 4, chainWindow: 13 },
-    heavy: { startup: 11, active: 4, recover: 15, dmg: 12, range: 66, kb: 4 },
+    heavy: { startup: 11, active: 4, recover: 17, dmg: 12, range: 66, kb: 4 },
     special: { type: 'flurry', dmg: 6, hits: 5, startup: 6, active: 26, recover: 14, range: 70, kb: 3 },
     specialName: 'Shadow Flurry'
   },
@@ -42,7 +42,7 @@ const SCHOOLS = {
     hp: 108, speed: 3.1, jumpVel: -13,
     desc: 'Controls the mid-range with the longest reach in the game. Its dive special punishes from the sky.',
     light: { startup: 7, active: 4, recover: 11, dmg: 7, range: 108, kb: 2.6, chain: 2, chainWindow: 15 },
-    heavy: { startup: 15, active: 5, recover: 19, dmg: 17, range: 118, kb: 7 },
+    heavy: { startup: 15, active: 5, recover: 21, dmg: 17, range: 118, kb: 7 },
     special: { type: 'dive', dmg: 20, startup: 10, active: 14, recover: 18, range: 96, kb: 8 },
     specialName: 'Falling Star Dive'
   }
@@ -62,11 +62,11 @@ const TALISMANS = {
 // The ladder: five duelists, escalating difficulty + distinct schools.
 // adapt: how strongly this duelist counters your dominant habit.
 const LADDER = [
-  { name: 'Rookie Ren',   school: 'spear',   color: '#c9a86a', reaction: 26, aggression: 0.45, blockChance: 0.18, parryChance: 0.02, dmgMul: 0.85, hpMul: 0.9,  adapt: 0.25, quote: 'First time past the gate. Go easy on me?' },
-  { name: 'Sister Bao',   school: 'daggers', color: '#7fd8a0', reaction: 21, aggression: 0.62, blockChance: 0.24, parryChance: 0.05, dmgMul: 0.95, hpMul: 1.0,  adapt: 0.45, quote: 'I counted your steps from the stands. All of them.' },
-  { name: 'Old Ferran',   school: 'hammer',  color: '#c98a5c', reaction: 18, aggression: 0.5,  blockChance: 0.38, parryChance: 0.1,  dmgMul: 1.05, hpMul: 1.1,  adapt: 0.6,  quote: 'Forty years I have held this yard. Habits are heavy things.' },
-  { name: 'The Listener', school: 'katana',  color: '#aab4e8', reaction: 14, aggression: 0.66, blockChance: 0.42, parryChance: 0.16, dmgMul: 1.1,  hpMul: 1.05, adapt: 0.8,  quote: 'You breathe before you strike. I only listen for that.' },
-  { name: 'Grandmaster Wu', school: 'katana', color: '#f2c14e', reaction: 11, aggression: 0.74, blockChance: 0.5, parryChance: 0.22, dmgMul: 1.18, hpMul: 1.2, adapt: 1.0, quote: 'Show me a fighter with no habits, and I will show you a ghost.' }
+  { name: 'Rookie Ren',   school: 'spear',   color: '#c9a86a', reaction: 26, aggression: 0.45, blockChance: 0.30, parryChance: 0.03, dmgMul: 0.85, hpMul: 0.9,  adapt: 0.25, quote: 'First time past the gate. Go easy on me?' },
+  { name: 'Sister Bao',   school: 'daggers', color: '#7fd8a0', reaction: 21, aggression: 0.62, blockChance: 0.38, parryChance: 0.07, dmgMul: 0.95, hpMul: 1.0,  adapt: 0.45, quote: 'I counted your steps from the stands. All of them.' },
+  { name: 'Old Ferran',   school: 'hammer',  color: '#c98a5c', reaction: 18, aggression: 0.5,  blockChance: 0.50, parryChance: 0.12,  dmgMul: 1.05, hpMul: 1.1,  adapt: 0.6,  quote: 'Forty years I have held this yard. Habits are heavy things.' },
+  { name: 'The Listener', school: 'katana',  color: '#aab4e8', reaction: 14, aggression: 0.66, blockChance: 0.58, parryChance: 0.18, dmgMul: 1.1,  hpMul: 1.05, adapt: 0.8,  quote: 'You breathe before you strike. I only listen for that.' },
+  { name: 'Grandmaster Wu', school: 'katana', color: '#f2c14e', reaction: 11, aggression: 0.74, blockChance: 0.66, parryChance: 0.25, dmgMul: 1.18, hpMul: 1.2, adapt: 1.0, quote: 'Show me a fighter with no habits, and I will show you a ghost.' }
 ];
 
 // ---------------------------------------------------------------- state
@@ -81,6 +81,8 @@ const game = {
   shake: 0,
   phase: 'intro',       // intro | fight | end
   phaseT: 0,
+  roundT: 99 * 60,      // round clock in frames; timeout decides by HP fraction
+  timedOut: false,
   ladderIdx: 0,
   player: null,
   enemy: null,
@@ -98,10 +100,15 @@ addEventListener('keydown', e => {
   if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code)) e.preventDefault();
   if (!keys[e.code]) pressed[e.code] = true;
   keys[e.code] = true;
+  initAudio();
+  if (e.repeat) return; // holding P/M/Enter must not re-toggle
+  if (e.code === 'KeyM') audio.muted = !audio.muted;
   if ((e.code === 'KeyP' || e.code === 'Escape') && game.mode === 'fight') togglePause();
+  if (e.code === 'Enter' && game.mode === 'title') { game.mode = 'build'; renderBuildCards(); showScreen('build'); }
+  else if (e.code === 'Enter' && game.mode === 'build' && sel.school && sel.talismans.size === 2) confirmBuild();
 });
 addEventListener('keyup', e => { keys[e.code] = false; });
-addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; for (const k in pressed) delete pressed[k]; if (game.mode === 'fight' && game.phase === 'fight') { game.paused = true; showScreen('pause'); } });
 
 function down(...codes) { return codes.some(c => keys[c]); }
 function hit(...codes) { return codes.some(c => pressed[c]); }
@@ -129,6 +136,7 @@ function makeFighter(schoolKey, buildMods, isPlayer, x, facing) {
     chainCount: 0, chainT: 0,
     onGround: true, jumpsUsed: 0, airDashUsed: false,
     blockPressedFrame: -999, parried: false,
+    attackId: 0, dashCd: 0, hpGhost: maxHp,
     flash: 0, walkT: 0,
     mods: buildMods || freshBuildMods(),
     ai: null            // filled for enemy
@@ -138,7 +146,7 @@ function makeFighter(schoolKey, buildMods, isPlayer, x, facing) {
 function makeAI(def) {
   return {
     def, thinkT: 30, plan: 'approach', planT: 0,
-    blockUntil: -1, decidedParry: false, jumpInCd: 0
+    blockUntil: -1, seenAttackId: -1, seenWhiffId: -1, antiAirCd: 0
   };
 }
 
@@ -148,7 +156,7 @@ function startFight() {
   const enemyMods = freshBuildMods(); enemyMods.dmgMul = def.dmgMul; enemyMods.hpMul = def.hpMul;
   game.enemy = makeFighter(def.school, enemyMods, false, 720, -1);
   game.enemy.ai = makeAI(def);
-  game.phase = 'intro'; game.phaseT = 0;
+  game.phase = 'intro'; game.phaseT = 0; game.roundT = 99 * 60; game.timedOut = false;
   game.particles = []; game.floaters = []; game.hitstop = 0; game.shake = 0;
   game.mode = 'fight'; game.paused = false;
   showScreen(null);
@@ -167,13 +175,16 @@ function dominantHabit() {
 function startMove(f, kind) {
   const mv = f.s[kind];
   f.state = 'attack'; f.stateT = 0; f.move = mv; f.moveKind = kind;
-  f.moveHitDone = false; f.flurryHits = 0; f.parried = false;
+  f.moveHitDone = false; f.flurryHits = 0; f.parried = false; f.attackId++;
+  sfx(kind === 'special' ? 'special' : 'swing');
   if (kind === 'special') {
     if (mv.type === 'dashSlash') { f.vx = f.facing * 13; }
     if (mv.type === 'dive') { f.vy = -9; f.vx = f.facing * 5.5; f.onGround = false; }
-    if (mv.type === 'flurry') { // blink toward the opponent
+    if (mv.type === 'flurry') { // blink toward the opponent, but only from mid-range
       const foe = f.isPlayer ? game.enemy : game.player;
-      f.x = clamp(foe.x - f.facing * 52, STAGE_MIN, STAGE_MAX);
+      const gap = Math.abs(foe.x - f.x);
+      if (gap <= 300) f.x = clamp(foe.x - f.facing * 52, STAGE_MIN, STAGE_MAX);
+      else f.x = clamp(f.x + f.facing * 180, STAGE_MIN, STAGE_MAX); // long range: dash-step, no free teleport
     }
   }
 }
@@ -200,31 +211,33 @@ function applyHit(att, def, mv, kind) {
     att.stunOverride = 26;
     gainMeter(def, 22);
     spawnSparks(def.x + def.facing * 20, def.y - 60, '#ffe98a', 14);
-    addFloater(def.x, def.y - 120, 'PARRY!', '#ffe98a');
+    addFloater(def.x, def.y - 120, 'PARRY!', '#ffe98a'); sfx('parry');
     game.hitstop = Math.max(game.hitstop, 5);
     return;
   }
   let dmg = mv.dmg * att.mods.dmgMul;
-  if (att.s.critChance && Math.random() < att.s.critChance) {
+  if (!blocking && att.s.critChance && Math.random() < att.s.critChance) {
     dmg *= att.s.critMul;
     addFloater(def.x, def.y - 128, 'CRIT', '#ff7d6b');
   }
   if (att.mods.execute && def.hp / def.maxHp < 0.35) dmg *= 1 + att.mods.execute;
   dmg *= def.mods.defMul;
   const armored = def.state === 'attack' && def.move && def.move.armor && movePhase(def) !== 'recover';
+  let dealt = dmg;
   if (blocking) {
     const chipRate = kind === 'heavy' || kind === 'special' ? 0.25 : 0.1;
-    dmg *= chipRate;
+    dmg *= chipRate; dealt = dmg;
     def.hp = Math.max(0, def.hp - dmg);
     def.state = 'blockstun'; def.stateT = 0; def.stunOverride = kind === 'light' ? 8 : 15;
     def.vx = att.facing * mv.kb * 0.9;
     gainMeter(def, 6); gainMeter(att, 4);
     spawnSparks(def.x + def.facing * 18, def.y - 60, '#9fb4ff', 6);
-    addFloater(def.x, def.y - 118, Math.round(dmg) + ' chip', '#9fb4ff');
+    addFloater(def.x, def.y - 118, Math.round(dmg) + ' chip', '#9fb4ff'); sfx('block');
   } else if (armored) {
-    def.hp = Math.max(0, def.hp - dmg * 0.7);
+    dealt = dmg * 0.85; // armor prevents the stun, not most of the damage
+    def.hp = Math.max(0, def.hp - dealt);
     gainMeter(def, 8); gainMeter(att, 6);
-    addFloater(def.x, def.y - 118, Math.round(dmg * 0.7) + '', '#ffb27d');
+    addFloater(def.x, def.y - 118, Math.round(dealt) + '', '#ffb27d');
     spawnSparks(def.x, def.y - 60, '#ffb27d', 8);
     // armored defender does NOT get stunned — the trade favors the hammer
   } else {
@@ -236,11 +249,12 @@ function applyHit(att, def, mv, kind) {
     gainMeter(def, 9); gainMeter(att, 7);
     spawnSparks(def.x - att.facing * 10, def.y - 62, '#ff5c48', 10);
     addFloater(def.x, def.y - 118, Math.round(dmg) + '', '#ffffff');
+    if (kind === 'light' && att.chainCount > 0) addFloater(att.x, att.y - 132, 'CHAIN x' + (att.chainCount + 1), att.s.accent);
     game.shake = Math.max(game.shake, kind === 'light' ? 2 : 5);
-    game.hitstop = Math.max(game.hitstop, kind === 'light' ? 2 : 4);
+    game.hitstop = Math.max(game.hitstop, kind === 'light' ? 2 : 4); sfx(kind === 'light' ? 'hit' : 'heavyHit');
   }
-  if (att.mods.lifedrain && dmg > 0) att.hp = Math.min(att.maxHp, att.hp + dmg * att.mods.lifedrain);
-  if (def.hp <= 0) { def.state = 'ko'; def.stateT = 0; def.vx = att.facing * 6; def.vy = -5; def.onGround = false; }
+  if (att.mods.lifedrain && dealt > 0) att.hp = Math.min(att.maxHp, att.hp + dealt * att.mods.lifedrain);
+  if (def.hp <= 0) { sfx('ko'); def.state = 'ko'; def.stateT = 0; def.vx = att.facing * 6; def.vy = -5; def.onGround = false; }
 }
 
 function tryHit(att, def) {
@@ -253,7 +267,7 @@ function tryHit(att, def) {
   const reach = mv.range;
   const dx = (def.x - att.x) * att.facing;
   const dy = Math.abs((def.y - 48) - (att.y - 48));
-  if (dx > -14 && dx < reach + def.w && dy < 78) {
+  if (dx > -14 && dx < reach + def.w && dy < (att.moveKind === 'light' ? 76 : 90)) { // heavies swat jump-ins
     att.moveHitDone = true; att.flurryHits++;
     applyHit(att, def, mv, att.moveKind);
   }
@@ -268,7 +282,10 @@ function updateFighter(f, foe) {
   if (!f.onGround) {
     f.vy += GRAV * f.mods.gravMul;
     f.y += f.vy;
-    if (f.y >= GROUND) { f.y = GROUND; f.vy = 0; f.onGround = true; f.jumpsUsed = 0; f.airDashUsed = false; }
+    if (f.y >= GROUND) {
+      if (f.vy > 7) spawnSparks(f.x, GROUND - 2, 'rgba(200,190,170,.9)', 7); // landing dust
+      f.y = GROUND; f.vy = 0; f.onGround = true; f.jumpsUsed = 0; f.airDashUsed = false;
+    }
   }
   // horizontal drift (knockback / dash / special movement)
   if (f.state === 'hitstun' || f.state === 'blockstun' || f.state === 'ko' ||
@@ -284,7 +301,10 @@ function updateFighter(f, foe) {
     const push = (30 - Math.abs(f.x - foe.x)) / 2 * Math.sign(f.x - foe.x || 1);
     f.x = clamp(f.x + push, STAGE_MIN, STAGE_MAX);
   }
-  if (f.state !== 'ko') f.facing = foe.x >= f.x ? 1 : -1;
+  // facing locks during attack/stun/dash: crossing over a swinging fighter dodges it
+  if (f.state === 'idle' || f.state === 'block') f.facing = foe.x >= f.x ? 1 : -1;
+  if (f.dashCd > 0) f.dashCd--;
+  if (f.hpGhost > f.hp) f.hpGhost = Math.max(f.hp, f.hpGhost - 0.35); else f.hpGhost = f.hp;
 
   switch (f.state) {
     case 'hitstun': case 'blockstun':
@@ -315,7 +335,12 @@ function updatePlayer(p, foe) {
 
   if (!busy) {
     if (wantBlock) {
-      if (p.state !== 'block') { p.state = 'block'; p.blockPressedFrame = game.frame; game.habits.block++; }
+      if (p.state !== 'block') {
+        p.state = 'block';
+        // parry window only on a fresh press — holding through blockstun must not re-arm it
+        if (hit('KeyL', 'KeyS', 'ArrowDown')) { p.blockPressedFrame = game.frame; game.habits.block++; }
+        else p.blockPressedFrame = game.frame - 60;
+      }
     } else if (p.state === 'block') p.state = 'idle';
 
     if (p.state !== 'block') {
@@ -326,13 +351,13 @@ function updatePlayer(p, foe) {
       else if (mv !== 0) { p.x += mv * p.s.speed * p.mods.speedMul * 0.7; }
 
       if (hit('KeyW', 'ArrowUp', 'Space')) {
-        if (p.onGround) { p.vy = p.s.jumpVel; p.onGround = false; p.jumpsUsed = 1; game.habits.jump++; }
-        else if (p.s.doubleJump && p.jumpsUsed < 2) { p.vy = p.s.jumpVel * 0.92; p.jumpsUsed = 2; game.habits.jump++; }
+        if (p.onGround) { p.vy = p.s.jumpVel; p.onGround = false; p.jumpsUsed = 1; game.habits.jump++; sfx('jump'); }
+        else if (p.s.doubleJump && p.jumpsUsed < 2) { p.vy = p.s.jumpVel * 0.92; p.jumpsUsed = 2; game.habits.jump++; sfx('jump'); spawnSparks(p.x, p.y - 6, p.s.accent, 6); }
       }
       if (hit('ShiftLeft', 'ShiftRight')) {
-        const canAir = p.onGround || (p.mods.airDash && !p.airDashUsed) || p.s.doubleJump;
+        const canAir = (p.onGround || (p.mods.airDash && !p.airDashUsed) || p.s.doubleJump) && p.dashCd <= 0;
         if (canAir) {
-          p.state = 'dash'; p.stateT = 0;
+          p.state = 'dash'; p.stateT = 0; p.dashCd = 26; sfx('dash');
           const dir = mv !== 0 ? mv : p.facing;
           p.vx = dir * 9.5 * p.mods.dashMul;
           if (!p.onGround) p.airDashUsed = true;
@@ -365,21 +390,43 @@ function updateAI(e, foe) {
   const habit = dominantHabit();
   const adapt = def.adapt;
 
-  // reflex block / parry against an incoming active attack
+  if (ai.antiAirCd > 0) ai.antiAirCd--;
+  // Reflex block/parry: ONE decision per incoming attack, taken after a
+  // reaction delay scaled by the duelist — fast lights are harder to read
+  // than slow heavies, and probabilities mean what the ladder table says.
   const foeAttacking = foe.state === 'attack' && foe.move && movePhase(foe) === 'startup';
-  if (!busy && foeAttacking && dist < foe.move.range + 60) {
+  if (!busy && e.state !== 'block' && foeAttacking && ai.seenAttackId !== foe.attackId &&
+      foe.stateT >= Math.min(foe.move.startup - 1, Math.max(1, Math.round(def.reaction / 4))) &&
+      dist < foe.move.range + 70) {
+    ai.seenAttackId = foe.attackId;
     let blockP = def.blockChance, parryP = def.parryChance;
     if (habit === 'light' && foe.moveKind === 'light') { parryP += 0.22 * adapt; blockP += 0.1 * adapt; }
-    if (habit === 'heavy' && foe.moveKind === 'heavy') { blockP += 0.2 * adapt; }
+    if (habit === 'heavy' && foe.moveKind === 'heavy') { parryP += 0.18 * adapt; blockP += 0.15 * adapt; }
+    const holdUntil = game.frame + (foe.move.startup - foe.stateT) + foe.move.active + 5;
     if (Math.random() < parryP) { // timed guard = parry attempt
-      e.state = 'block'; e.blockPressedFrame = game.frame;
+      e.state = 'block'; e.blockPressedFrame = game.frame; ai.blockUntil = holdUntil;
     } else if (Math.random() < blockP) {
-      e.state = 'block'; e.blockPressedFrame = game.frame - 20; // held guard, no parry
+      e.state = 'block'; e.blockPressedFrame = game.frame - 20; ai.blockUntil = holdUntil; // held guard
     }
   }
+  // Whiff punish: a missed swing in range is an invitation, once per swing.
+  if (!busy && e.state !== 'block' && foe.state === 'attack' && foe.move &&
+      movePhase(foe) === 'recover' && !foe.moveHitDone && ai.seenWhiffId !== foe.attackId &&
+      dist < e.s.heavy.range + 26) {
+    ai.seenWhiffId = foe.attackId;
+    if (Math.random() < 0.25 + 0.55 * def.aggression + (habit === 'heavy' ? 0.15 * adapt : 0)) {
+      startMove(e, foe.moveKind === 'light' ? 'light' : 'heavy'); return;
+    }
+  }
+  // Anti-air: swat jump-ins on the way down, on a cooldown so it stays fair.
+  if (!busy && e.state !== 'block' && !foe.onGround && foe.vy > -2 && dist < 150 && ai.antiAirCd <= 0) {
+    ai.antiAirCd = 70;
+    if (Math.random() < (habit === 'jump' ? 0.45 + 0.4 * adapt : 0.3)) { startMove(e, 'heavy'); return; }
+  }
   if (busy) { if (e.state === 'dash') { e.x += e.vx; e.vx *= 0.86; } return; }
-  if (e.state === 'block' && game.frame % 7 === 0 && Math.random() < 0.45) e.state = 'idle';
-  if (e.state === 'block') return;
+  if (e.state === 'block') {
+    if (game.frame >= ai.blockUntil && Math.random() < 0.5) e.state = 'idle'; else return;
+  }
 
   ai.thinkT--;
   if (ai.thinkT > 0) {
@@ -421,8 +468,69 @@ function updateAI(e, foe) {
   e.x = clamp(e.x, STAGE_MIN, STAGE_MAX);
 }
 
+// ---------------------------------------------------------------- sound
+// Synthesized WebAudio SFX + a sparse taiko pulse. No assets, no network.
+// Starts only after a user gesture (browser autoplay policy); M mutes.
+const audio = { ctx: null, muted: false, lastBeat: -1 };
+function initAudio() {
+  if (typeof AudioContext === 'undefined') return;
+  if (!audio.ctx) { try { audio.ctx = new AudioContext(); } catch (e) { audio.ctx = null; } }
+  if (audio.ctx && audio.ctx.state === 'suspended') audio.ctx.resume();
+}
+addEventListener('pointerdown', initAudio);
+function tone(freq, dur, type, vol, slideTo) {
+  if (!audio.ctx || audio.muted) return;
+  const t = audio.ctx.currentTime;
+  const o = audio.ctx.createOscillator(), g = audio.ctx.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), t + dur);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g); g.connect(audio.ctx.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+function noise(dur, vol, freq) {
+  if (!audio.ctx || audio.muted) return;
+  const t = audio.ctx.currentTime, n = Math.floor(audio.ctx.sampleRate * dur);
+  const buf = audio.ctx.createBuffer(1, n, audio.ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const src = audio.ctx.createBufferSource(); src.buffer = buf;
+  const f = audio.ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq;
+  const g = audio.ctx.createGain(); g.gain.value = vol;
+  src.connect(f); f.connect(g); g.connect(audio.ctx.destination); src.start(t);
+}
+function sfx(name) {
+  if (!audio.ctx || audio.muted) return;
+  switch (name) {
+    case 'swing': noise(0.09, 0.10, 1800); break;
+    case 'hit': noise(0.08, 0.22, 700); tone(160, 0.09, 'triangle', 0.18, 70); break;
+    case 'heavyHit': noise(0.16, 0.32, 420); tone(110, 0.2, 'triangle', 0.3, 45); break;
+    case 'block': tone(520, 0.07, 'square', 0.06, 380); noise(0.05, 0.08, 2600); break;
+    case 'parry': tone(1180, 0.22, 'sine', 0.16, 1560); tone(590, 0.18, 'sine', 0.1); break;
+    case 'jump': tone(300, 0.12, 'sine', 0.05, 520); break;
+    case 'dash': noise(0.14, 0.12, 1100); break;
+    case 'special': tone(220, 0.3, 'sawtooth', 0.08, 880); noise(0.25, 0.14, 900); break;
+    case 'ko': tone(90, 0.7, 'triangle', 0.35, 38); noise(0.4, 0.25, 300); break;
+    case 'ui': tone(660, 0.06, 'sine', 0.07); break;
+    case 'tick': tone(980, 0.05, 'square', 0.05); break;
+    case 'beat': tone(72, 0.28, 'sine', 0.16, 48); break;
+    case 'beatHi': noise(0.05, 0.05, 3200); break;
+  }
+}
+function musicStep() {
+  if (!audio.ctx || audio.muted || game.mode !== 'fight' || game.paused) return;
+  const beat = Math.floor(game.frame / 30); // 120bpm eighth-note grid at 60fps
+  if (beat === audio.lastBeat) return;
+  audio.lastBeat = beat;
+  const pattern = [1, 0, 0, 2, 0, 0, 1, 0, 1, 0, 2, 0, 0, 2, 0, 0];
+  const v = pattern[beat % 16];
+  if (v === 1) sfx('beat'); else if (v === 2) sfx('beatHi');
+}
+
 // ---------------------------------------------------------------- fx
 function spawnSparks(x, y, color, n) {
+  if (game.particles.length > 220) return;
   for (let i = 0; i < n; i++) {
     const a = Math.random() * Math.PI * 2, sp = 1 + Math.random() * 4;
     game.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1, life: 14 + Math.random() * 10, color, size: 2 + Math.random() * 2 });
@@ -431,31 +539,74 @@ function spawnSparks(x, y, color, n) {
 function spawnTrail(f) {
   game.particles.push({ x: f.x, y: f.y - 48, vx: 0, vy: 0, life: 10, color: f.s.accent, size: 16, ghost: true });
 }
-function addFloater(x, y, text, color) { game.floaters.push({ x, y, text, color, life: 42 }); }
+function addFloater(x, y, text, color) { if (game.floaters.length < 24) game.floaters.push({ x, y, text, color, life: 42 }); }
 
 // ---------------------------------------------------------------- rendering
+const ARENA_SKIES = [ // one dusk per rung: dawn gate -> grandmaster night
+  ['#2a3558', '#4a4470', '#1c1a30'], ['#233a4a', '#3d5a5e', '#16242a'],
+  ['#3d2c3a', '#5e3d4a', '#241722'], ['#1d2447', '#353a6e', '#12142b'],
+  ['#141126', '#2c1e4a', '#0d0a1c']
+];
 function drawBackground() {
+  const sky = ARENA_SKIES[clamp(game.ladderIdx, 0, ARENA_SKIES.length - 1)];
   const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, '#1a2140'); g.addColorStop(0.6, '#2c2a4a'); g.addColorStop(1, '#171426');
+  g.addColorStop(0, sky[0]); g.addColorStop(0.6, sky[1]); g.addColorStop(1, sky[2]);
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // stars (deterministic scatter, twinkle by frame)
+  for (let i = 0; i < 70; i++) {
+    const sx = (i * 137.5) % W, sy = (i * 89.3) % 240;
+    ctx.globalAlpha = 0.25 + 0.35 * Math.abs(Math.sin(game.frame / 50 + i));
+    ctx.fillStyle = '#dfe6ff'; ctx.fillRect(sx, sy, 2, 2);
+  }
+  ctx.globalAlpha = 1;
   // distant pagoda silhouettes
-  ctx.fillStyle = '#12172e';
+  ctx.fillStyle = 'rgba(10,12,26,.75)';
   for (const [x, w, h] of [[60, 90, 150], [760, 110, 190], [380, 70, 110]]) {
     ctx.fillRect(x, GROUND - h, w, h);
     ctx.beginPath(); ctx.moveTo(x - 12, GROUND - h); ctx.lineTo(x + w / 2, GROUND - h - 26); ctx.lineTo(x + w + 12, GROUND - h); ctx.fill();
+    ctx.fillStyle = 'rgba(255,190,90,.8)';
+    for (let wy = GROUND - h + 24; wy < GROUND - 18; wy += 30) ctx.fillRect(x + w / 2 - 4, wy, 8, 10);
+    ctx.fillStyle = 'rgba(10,12,26,.75)';
+  }
+  // torii gate framing the yard
+  ctx.fillStyle = 'rgba(122,44,40,.85)';
+  ctx.fillRect(196, 168, 14, GROUND - 168); ctx.fillRect(750, 168, 14, GROUND - 168);
+  ctx.fillRect(160, 146, 640, 16); ctx.fillRect(196, 196, 568, 10);
+  ctx.fillRect(472, 146, 16, 60);
+  // war banners in the duelist's color
+  const banner = LADDER[clamp(game.ladderIdx, 0, LADDER.length - 1)].color;
+  for (const bx of [236, 700]) {
+    const sway = Math.sin(game.frame / 34 + bx) * 4;
+    ctx.fillStyle = banner; ctx.globalAlpha = 0.85;
+    ctx.beginPath(); ctx.moveTo(bx, 206); ctx.lineTo(bx + 30, 206);
+    ctx.lineTo(bx + 30 + sway, 300); ctx.lineTo(bx + sway, 300); ctx.fill();
+    ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(0,0,0,.45)';
+    ctx.beginPath(); ctx.arc(bx + 15 + sway / 2, 248, 8, 0, 7); ctx.fill();
   }
   // moon
   ctx.fillStyle = '#f5ead0'; ctx.beginPath(); ctx.arc(830, 84, 30, 0, 7); ctx.fill();
   ctx.fillStyle = 'rgba(245,234,208,.12)'; ctx.beginPath(); ctx.arc(830, 84, 52, 0, 7); ctx.fill();
-  // arena floor
+  // arena floor: planks + center emblem
   ctx.fillStyle = '#3a3350'; ctx.fillRect(0, GROUND, W, H - GROUND);
   ctx.fillStyle = '#574a75'; ctx.fillRect(0, GROUND, W, 4);
-  ctx.strokeStyle = 'rgba(255,255,255,.05)';
+  ctx.strokeStyle = 'rgba(255,255,255,.06)';
   for (let x = 20; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x, GROUND + 6); ctx.lineTo(x - 18, H); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(242,193,78,.35)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.ellipse(W / 2, GROUND + 34, 150, 22, 0, 0, 7); ctx.stroke();
+  ctx.lineWidth = 1;
   // lanterns
   for (const x of [120, 480, 840]) {
-    ctx.fillStyle = '#ff9d5c'; ctx.beginPath(); ctx.arc(x, 130 + Math.sin(game.frame / 40 + x) * 3, 7, 0, 7); ctx.fill();
-    ctx.fillStyle = 'rgba(255,157,92,.15)'; ctx.beginPath(); ctx.arc(x, 130, 20, 0, 7); ctx.fill();
+    const ly = 130 + Math.sin(game.frame / 40 + x) * 3;
+    ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.beginPath(); ctx.moveTo(x, ly - 26); ctx.lineTo(x, ly - 7); ctx.stroke();
+    ctx.fillStyle = '#ff9d5c'; ctx.beginPath(); ctx.arc(x, ly, 7, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(255,157,92,.15)'; ctx.beginPath(); ctx.arc(x, ly, 20, 0, 7); ctx.fill();
+  }
+  // drifting petals / ash
+  ctx.fillStyle = 'rgba(255,214,224,.5)';
+  for (let i = 0; i < 22; i++) {
+    const px = ((i * 173 + game.frame * (0.4 + (i % 5) * 0.12)) % (W + 40)) - 20;
+    const py = (i * 61 + game.frame * 0.35) % GROUND;
+    ctx.fillRect(px + Math.sin(game.frame / 26 + i) * 6, py, 3, 2);
   }
 }
 
@@ -470,7 +621,9 @@ function drawFighter(f) {
   ctx.fillStyle = 'rgba(0,0,0,.35)';
   ctx.beginPath(); ctx.ellipse(0, 4, 26 * (1 - (GROUND - f.y) / 500), 6, 0, 0, 7); ctx.fill();
   ctx.scale(dir, 1);
-  const crouch = f.state === 'block' ? 6 : 0;
+  if (f.state === 'ko') ctx.rotate(-Math.min(1, f.stateT / 26) * 1.25); // crumple fall
+  const bob = (f.state === 'idle' && f.onGround) ? Math.sin(game.frame / 16 + (f.isPlayer ? 0 : 2)) * 1.6 : 0;
+  const crouch = (f.state === 'block' ? 6 : 0) + bob;
   const hipY = -46 + crouch + (f.state === 'ko' ? 34 : 0);
   const runPhase = (f.state === 'idle' && f.onGround) ? Math.sin(f.walkT / 4) * 3 : 0;
   ctx.lineWidth = 7; ctx.lineCap = 'round';
@@ -484,6 +637,11 @@ function drawFighter(f) {
   // torso
   ctx.strokeStyle = body; ctx.lineWidth = 10;
   ctx.beginPath(); ctx.moveTo(0, hipY); ctx.lineTo(3, hipY - 34); ctx.stroke();
+  // sash fluttering behind
+  ctx.strokeStyle = accent; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(0, hipY - 8);
+  ctx.quadraticCurveTo(-16, hipY - 4 + Math.sin(game.frame / 9) * 3, -26, hipY + 6 + Math.sin(game.frame / 7) * 4);
+  ctx.stroke();
   // head
   ctx.fillStyle = flash ? '#fff' : '#e8c39a';
   ctx.beginPath(); ctx.arc(5, hipY - 46, 10, 0, 7); ctx.fill();
@@ -543,29 +701,44 @@ function drawHUD() {
   ctx.textAlign = 'center'; ctx.fillStyle = '#f2c14e';
   ctx.font = '700 13px "Segoe UI", sans-serif';
   ctx.fillText('LADDER ' + (game.ladderIdx + 1) + ' / ' + LADDER.length, W / 2, 30);
+  ctx.font = '700 22px "Segoe UI", sans-serif';
+  ctx.fillStyle = game.roundT <= 10 * 60 ? '#ff7d6b' : '#fff';
+  ctx.fillText(String(Math.ceil(game.roundT / 60)), W / 2, 76);
   // habit readout — shows the player what the ladder sees
   const habit = dominantHabit();
   ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.font = '12px "Segoe UI", sans-serif';
-  ctx.fillText(habit ? 'The ladder has noticed: you lean on ' + habit.toUpperCase() : 'The ladder is still studying you…', W / 2, 48);
+  ctx.fillStyle = habit ? '#ffb27d' : 'rgba(255,255,255,.55)';
+  ctx.fillText(habit ? '⚠ The ladder has noticed: you lean on ' + habit.toUpperCase() : 'The ladder is still studying you…', W / 2, 48);
+  if (p.meter >= 100 && game.phase === 'fight') {
+    ctx.textAlign = 'left'; ctx.fillStyle = Math.floor(game.frame / 14) % 2 ? '#ffe98a' : '#f2c14e';
+    ctx.font = '700 13px "Segoe UI", sans-serif';
+    ctx.fillText('U — ' + p.s.specialName.toUpperCase() + ' READY', 24, 78);
+  }
+  if (audio.muted) { ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.font = '12px "Segoe UI", sans-serif'; ctx.fillText('muted (M)', W - 24, 78); }
   if (game.phase === 'intro') {
     ctx.fillStyle = 'rgba(5,6,14,.45)'; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#f2c14e'; ctx.font = '700 44px "Segoe UI", sans-serif';
     ctx.fillText(LADDER[game.ladderIdx].name, W / 2, 220);
+    ctx.fillStyle = '#9fb4ff'; ctx.font = '700 15px "Segoe UI", sans-serif';
+    ctx.fillText(SCHOOLS[LADDER[game.ladderIdx].school].name + ' · ' + SCHOOLS[LADDER[game.ladderIdx].school].epithet, W / 2, 246);
     ctx.fillStyle = '#e8e6df'; ctx.font = 'italic 17px "Segoe UI", sans-serif';
-    ctx.fillText('“' + LADDER[game.ladderIdx].quote + '”', W / 2, 256);
+    ctx.fillText('“' + LADDER[game.ladderIdx].quote + '”', W / 2, 274);
     ctx.font = '700 30px "Segoe UI", sans-serif';
     ctx.fillText(game.phaseT < 50 ? 'READY…' : 'FIGHT!', W / 2, 320);
   }
   if (game.phase === 'end') {
     ctx.fillStyle = '#f2c14e'; ctx.font = '700 52px "Segoe UI", sans-serif';
-    ctx.fillText(game.player.hp > 0 ? 'K.O. — YOU WIN' : 'K.O.', W / 2, 240);
+    ctx.fillText(game.timedOut ? 'TIME UP' : (game.player.hp > 0 && game.enemy.hp <= 0 ? 'K.O. — YOU WIN' : 'K.O.'), W / 2, 240);
   }
 }
 function bar(x, y, w, f, color, leftAlign) {
   ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(x - 2, y - 2, w + 4, 20);
   ctx.fillStyle = '#3a2030'; ctx.fillRect(x, y, w, 16);
+  const ghostw = w * clamp(f.hpGhost / f.maxHp, 0, 1); // white damage ghost drains behind
+  ctx.fillStyle = 'rgba(255,240,220,.75)';
+  if (leftAlign) ctx.fillRect(x, y, ghostw, 16); else ctx.fillRect(x + w - ghostw, y, ghostw, 16);
   const hpw = w * clamp(f.hp / f.maxHp, 0, 1);
-  ctx.fillStyle = color;
+  ctx.fillStyle = (f.hp / f.maxHp < 0.25 && Math.floor(game.frame / 12) % 2 === 0) ? '#ff5c48' : color;
   if (leftAlign) ctx.fillRect(x, y, hpw, 16); else ctx.fillRect(x + w - hpw, y, hpw, 16);
   // meter under hp
   ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(x - 2, y + 19, w + 4, 9);
@@ -613,8 +786,8 @@ function renderBuildCards() {
   const ready = sel.school && sel.talismans.size === 2;
   document.getElementById('btn-fight').disabled = !ready;
   document.getElementById('build-summary').textContent = ready
-    ? 'Build: ' + SCHOOLS[sel.school].name + ' + ' + [...sel.talismans].map(k => TALISMANS[k].name).join(' + ')
-    : 'Pick a school and exactly two talismans.';
+    ? 'Build: ' + SCHOOLS[sel.school].name + ' + ' + [...sel.talismans].map(k => TALISMANS[k].name).join(' + ') + ' — press Enter or BEGIN'
+    : 'Pick a school and exactly two talismans (' + sel.talismans.size + '/2 chosen).';
 }
 function confirmBuild() {
   const mods = freshBuildMods();
@@ -658,6 +831,7 @@ document.getElementById('btn-quit-build').onclick = () => { game.paused = false;
 // ---------------------------------------------------------------- main loop
 function step() {
   game.frame++;
+  musicStep();
   if (game.mode === 'fight' && !game.paused) {
     if (game.hitstop > 0) { game.hitstop--; }
     else {
@@ -669,7 +843,17 @@ function step() {
         updateFighter(game.enemy, game.player);
         tryHit(game.player, game.enemy);
         tryHit(game.enemy, game.player);
+        if (game.phase === 'fight' && game.roundT > 0) {
+          game.roundT--;
+          if (game.roundT <= 10 * 60 && game.roundT % 60 === 0 && game.roundT > 0) sfx('tick');
+        }
         if (game.player.hp <= 0 || game.enemy.hp <= 0) { game.phase = 'end'; game.phaseT = 0; }
+        else if (game.roundT <= 0) {
+          game.timedOut = true; game.phase = 'end'; game.phaseT = 0;
+          // timeout: higher HP fraction wins; a tie is a challenger loss
+          const loser = game.player.hp / game.player.maxHp > game.enemy.hp / game.enemy.maxHp ? game.enemy : game.player;
+          loser.hp = 0; loser.state = 'ko'; loser.stateT = 0; sfx('ko');
+        }
       } else if (game.phase === 'end') {
         updateFighter(game.player, game.enemy);
         updateFighter(game.enemy, game.player);
@@ -677,6 +861,9 @@ function step() {
         if (game.phaseT === 80) onFightEnd(game.player.hp > 0);
       }
     }
+    // unconditional stage clamp every frame (intro/hitstop/ko included)
+    if (game.player) game.player.x = clamp(game.player.x, STAGE_MIN, STAGE_MAX);
+    if (game.enemy) game.enemy.x = clamp(game.enemy.x, STAGE_MIN, STAGE_MAX);
     for (const pt of game.particles) { pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.15; pt.life--; }
     game.particles = game.particles.filter(p => p.life > 0);
     for (const fl of game.floaters) { fl.y -= 0.7; fl.life--; }
@@ -711,8 +898,9 @@ requestAnimationFrame(step);
 
 // Debug/test hook: lets the smoke test drive a full fight headlessly.
 window.SteelDoctrine = {
-  game, SCHOOLS, TALISMANS, LADDER,
+  game, SCHOOLS, TALISMANS, LADDER, audio, sfx,
   autoBuild(school, t1, t2) { sel.school = school; sel.talismans = new Set([t1, t2]); confirmBuild(); },
+  startFight,
   press(code) { keys[code] = true; pressed[code] = true; },
   release(code) { keys[code] = false; },
   step

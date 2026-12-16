@@ -34,6 +34,8 @@ no engine, no external assets, no network calls, no API keys. Open
 | Shift | Dash (air dash with Feather Fall talisman) |
 | U | Special (full meter) |
 | P / Esc | Pause |
+| M | Mute / unmute |
+| Enter | Confirm (title / build screens) |
 
 ## Structure
 
@@ -42,8 +44,12 @@ no engine, no external assets, no network calls, no API keys. Open
 - `game.js` — all game code: data (schools/talismans/ladder), combat core
   (startup/active/recovery frames, block & chip, parry window, armor,
   crits, lifesteal), habit-adaptive AI, rendering, HUD
-- `test/smoke.js` — headless smoke test (DOM/Canvas stubs, drives full
-  fights). Run with `node test/smoke.js`; log lands in `test/smoke.log`.
+- `test/smoke.js` — headless smoke test, 33 checks (DOM/Canvas stubs, drives
+  full fights). Run with `node test/smoke.js`; log lands in `test/smoke.log`.
+- `test/balance.js` — scripted-strategy balance probe vs the ladder
+  (`node test/balance.js [school] [runs] [strategy]`).
+- Sound is synthesized WebAudio (SFX + taiko pulse), started on first input;
+  no audio assets. Each rung has its own arena palette.
 
 ## Design rulings
 
@@ -52,10 +58,12 @@ no engine, no external assets, no network calls, no API keys. Open
 - A landed light attack opens a short chain window; whiffed lights reset it.
 - Blocking negates most damage but heavies/specials deal 25% chip — no
   turtle wins.
+- Each duel has a 99-second clock; on timeout the higher HP fraction wins
+  and a tie is ruled a challenger loss, so passive stalls cannot hang a run.
 
-## Known polish backlog (post-skeleton)
-
-- Round timer to fully rule out passive stalls.
-- Balance pass: frame-perfect heavy-spam is currently strong vs the top of
-  the ladder; AI punishment for heavy habits may need a stronger lever.
-- Sound effects / music, hit-stop tuning, more arenas.
+- Facing locks during a swing — crossing behind an attacker dodges it.
+  Parry needs a fresh guard press; holding block through blockstun does not
+  re-arm it. Dash has a short cooldown; the dagger flurry cannot teleport
+  across the whole arena.
+- Duelists decide block/parry once per incoming attack (after a reaction
+  delay), punish whiffed swings, and anti-air habitual jumpers.

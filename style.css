@@ -6,7 +6,7 @@ body {
   min-height: 100vh; overflow: hidden;
 }
 #wrap {
-  position: relative; width: min(96vw, 177.78vh); aspect-ratio: 16 / 9;
+  position: relative; width: min(96vw, 170.67vh); /* 96vh * 16/9, keeps ratio under max-height */ aspect-ratio: 16 / 9;
   max-height: 96vh; background: #000; border: 1px solid #2a2f4a;
   box-shadow: 0 0 60px rgba(60, 80, 200, .25); overflow: hidden;
 }
@@ -54,3 +54,10 @@ h3.step { font-size: clamp(13px, 1.6vw, 17px); color: #9fb4ff; letter-spacing: .
 .card .stat { font-size: 11.5px; color: #9fb4ff; margin-top: 6px; display: block; line-height: 1.6; }
 #build-summary { min-height: 22px; font-size: 14px; color: #f2c14e; }
 #overlay-text { max-width: 520px; line-height: 1.6; color: #d8d4c8; white-space: pre-line; }
+
+button:focus-visible { outline: 3px solid #ffe98a; outline-offset: 2px; }
+@media (max-height: 560px) {
+  .screen { gap: 8px; padding: 12px; justify-content: flex-start; }
+  .card { width: 168px; padding: 8px 10px; }
+  .controls-box ul { line-height: 1.45; }
+}
