@@ -44,7 +44,7 @@ no engine, no external assets, no network calls, no API keys. Open
 - `game.js` — all game code: data (schools/talismans/ladder), combat core
   (startup/active/recovery frames, block & chip, parry window, armor,
   crits, lifesteal), habit-adaptive AI, rendering, HUD
-- `test/smoke.js` — headless smoke test, 33 checks (DOM/Canvas stubs, drives
+- `test/smoke.js` — headless smoke test, 34 checks (DOM/Canvas stubs, drives
   full fights). Run with `node test/smoke.js`; log lands in `test/smoke.log`.
 - `test/balance.js` — scripted-strategy balance probe vs the ladder
   (`node test/balance.js [school] [runs] [strategy]`).
